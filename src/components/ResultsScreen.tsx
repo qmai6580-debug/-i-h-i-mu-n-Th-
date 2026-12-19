@@ -9,6 +9,7 @@ import {
   Sparkles,
   Trophy,
 } from 'lucide-react';
+import mysteryGiftImg from '../assets/images/mystery_gift_box_1797648901665.jpg';
 import { GameConfig, Question, TeamStanding } from '../types/game';
 import { formatSeconds } from '../utils/scoring';
 import { soundFX } from '../utils/sound';
@@ -207,7 +208,7 @@ export function ResultsScreen({
               >
                 {!giftImgFailed ? (
                   <img
-                    src="/src/assets/images/mystery_gift_box_1797648901665.jpg"
+                    src={mysteryGiftImg}
                     alt="Hộp quà bí mật"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"

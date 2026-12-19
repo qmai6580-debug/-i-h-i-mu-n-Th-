@@ -20,6 +20,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import heroStadiumImg from '../assets/images/pet_stadium_hero_1797648902666.jpg';
 import { ANIMAL_PRESETS, getAnimalById, TEAM_ACCENT_STYLES } from '../data/animals';
 import { DiagramId, GameConfig, OptionKey, Question, Team } from '../types/game';
 import { readAndResizeImage } from '../utils/image';
@@ -320,7 +321,7 @@ export function SetupScreen({
           <div className="lg:col-span-7 relative min-h-[220px] lg:min-h-[300px] bg-sky-200 overflow-hidden">
             {!heroImgFailed ? (
               <img
-                src="/src/assets/images/pet_stadium_hero_1797648902666.jpg"
+                src={heroStadiumImg}
                 alt="Các bạn thú cưng hoạt hình đang hào hứng tham gia Đại Hội Thú Cưng"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
