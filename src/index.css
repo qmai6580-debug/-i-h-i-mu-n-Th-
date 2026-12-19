@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 45%, #fefce8 100%);
+  color: #0f172a;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Playful tactile 3D button press */
+.btn-3d {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Soft daylight card surface */
+.card-cartoon {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 6px 0 rgba(14, 116, 144, 0.1), 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+}
+
+.card-team {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+/* Sky background decorative subtle clouds (pure CSS, zero network) */
+.sky-canvas {
+  background-color: #e0f2fe;
+  background-image:
+    radial-gradient(ellipse 260px 90px at 12% 8%, rgba(255, 255, 255, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 320px 105px at 88% 12%, rgba(255, 255, 255, 0.75) 0%, transparent 70%),
+    radial-gradient(ellipse 220px 75px at 52% 4%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+    linear-gradient(180deg, #bae6fd 0%, #e0f2fe 28%, #f0f9ff 65%, #fefce8 100%);
+}
+
+/* Mascot Animations */
+@keyframes mascot-hop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-16px) scale(1.1); }
+  65% { transform: translateY(-4px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes mascot-celebrate {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1.06); }
+  25% { transform: translateY(-12px) rotate(-6deg) scale(1.12); }
+  50% { transform: translateY(-2px) rotate(6deg) scale(1.08); }
+  75% { transform: translateY(-10px) rotate(-4deg) scale(1.12); }
+}
+
+@keyframes mascot-sad {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-5deg); }
+  40% { transform: translateX(6px) rotate(5deg); }
+  60% { transform: translateX(-4px) rotate(-3deg); }
+  80% { transform: translateX(4px) rotate(3deg); }
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes bubble-pop {
+  0% { opacity: 0; transform: scale(0.6) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 40px), var(--ty, 240px), 0) rotate(var(--rot, 540deg));
+  }
+}
+
+@keyframes gift-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-5deg) scale(1.03); }
+  40% { transform: rotate(5deg) scale(1.05); }
+  60% { transform: rotate(-4deg) scale(1.04); }
+  80% { transform: rotate(4deg) scale(1.02); }
+}
+
+@keyframes reveal-pop {
+  0% { opacity: 0; transform: scale(0.84) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes star-burst {
+  0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(12deg); }
+  100% { opacity: 0; transform: scale(1.5) translateY(-18px) rotate(25deg); }
+}
+
+.anim-hop { animation: mascot-hop 460ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-celebrate { animation: mascot-celebrate 900ms ease-in-out infinite; }
+.anim-sad { animation: mascot-sad 480ms ease-in-out; }
+.anim-float { animation: mascot-float 3s ease-in-out infinite; }
+.anim-bubble { animation: bubble-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-gift-wobble { animation: gift-wobble 1.6s ease-in-out infinite; }
+.anim-reveal { animation: reveal-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-star { animation: star-burst 900ms ease-out forwards; }
+
+.confetti-piece {
+  position: absolute;
+  pointer-events: none;
+  animation: confetti-fall var(--dur, 1.4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-hop,
+  .anim-celebrate,
+  .anim-sad,
+  .anim-float,
+  .anim-bubble,
+  .anim-gift-wobble,
+  .anim-reveal,
+  .anim-star,
+  .confetti-piece {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for classroom panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(14, 165, 233, 0.08);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.55);
+}

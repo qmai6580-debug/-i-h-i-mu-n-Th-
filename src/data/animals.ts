@@ -1,0 +1,138 @@
+import { AnimalPreset, Team } from '../types/game';
+
+export const ANIMAL_PRESETS: AnimalPreset[] = [
+  {
+    id: 'lion',
+    name: 'Sư tử',
+    emoji: '🦁',
+    bgColor: '#FEF3C7',
+    borderColor: '#F59E0B',
+    accentColor: '#D97706',
+    textColor: '#92400E',
+  },
+  {
+    id: 'tiger',
+    name: 'Hổ',
+    emoji: '🐯',
+    bgColor: '#FFEDD5',
+    borderColor: '#F97316',
+    accentColor: '#EA580C',
+    textColor: '#9A3412',
+  },
+  {
+    id: 'panda',
+    name: 'Gấu trúc',
+    emoji: '🐼',
+    bgColor: '#F1F5F9',
+    borderColor: '#475569',
+    accentColor: '#334155',
+    textColor: '#1E293B',
+  },
+  {
+    id: 'rabbit',
+    name: 'Thỏ',
+    emoji: '🐰',
+    bgColor: '#FCE7F3',
+    borderColor: '#EC4899',
+    accentColor: '#DB2777',
+    textColor: '#9D174D',
+  },
+  {
+    id: 'fox',
+    name: 'Cáo',
+    emoji: '🦊',
+    bgColor: '#FFEDD5',
+    borderColor: '#EA580C',
+    accentColor: '#C2410C',
+    textColor: '#7C2D12',
+  },
+  {
+    id: 'monkey',
+    name: 'Khỉ',
+    emoji: '🐵',
+    bgColor: '#FEF9C3',
+    borderColor: '#CA8A04',
+    accentColor: '#A16207',
+    textColor: '#713F12',
+  },
+  {
+    id: 'elephant',
+    name: 'Voi',
+    emoji: '🐘',
+    bgColor: '#E0F2FE',
+    borderColor: '#0284C7',
+    accentColor: '#0369A1',
+    textColor: '#0C4A6E',
+  },
+  {
+    id: 'cat',
+    name: 'Mèo',
+    emoji: '🐱',
+    bgColor: '#FEF3C7',
+    borderColor: '#EAB308',
+    accentColor: '#CA8A04',
+    textColor: '#854D0E',
+  },
+  {
+    id: 'dog',
+    name: 'Chó',
+    emoji: '🐶',
+    bgColor: '#DCFCE7',
+    borderColor: '#16A34A',
+    accentColor: '#15803D',
+    textColor: '#14532D',
+  },
+  {
+    id: 'bear',
+    name: 'Gấu',
+    emoji: '🐻',
+    bgColor: '#FEF3C7',
+    borderColor: '#B45309',
+    accentColor: '#92400E',
+    textColor: '#78350F',
+  },
+  {
+    id: 'giraffe',
+    name: 'Hươu cao cổ',
+    emoji: '🦒',
+    bgColor: '#FEF9C3',
+    borderColor: '#D97706',
+    accentColor: '#B45309',
+    textColor: '#78350F',
+  },
+  {
+    id: 'penguin',
+    name: 'Chim cánh cụt',
+    emoji: '🐧',
+    bgColor: '#E0F2FE',
+    borderColor: '#0EA5E9',
+    accentColor: '#0284C7',
+    textColor: '#075985',
+  },
+];
+
+export const TEAM_ACCENT_STYLES = [
+  { border: '#0EA5E9', soft: '#E0F2FE', text: '#0369A1', badge: '#0284C7' },
+  { border: '#F97316', soft: '#FFEDD5', text: '#C2410C', badge: '#EA580C' },
+  { border: '#22C55E', soft: '#DCFCE7', text: '#15803D', badge: '#16A34A' },
+  { border: '#EAB308', soft: '#FEF9C3', text: '#A16207', badge: '#CA8A04' },
+  { border: '#06B6D4', soft: '#CFFAFE', text: '#0E7490', badge: '#0891B2' },
+  { border: '#F59E0B', soft: '#FEF3C7', text: '#B45309', badge: '#D97706' },
+  { border: '#10B981', soft: '#D1FAE5', text: '#047857', badge: '#059669' },
+  { border: '#EC4899', soft: '#FCE7F3', text: '#BE185D', badge: '#DB2777' },
+];
+
+export function getAnimalById(animalId: string): AnimalPreset {
+  return ANIMAL_PRESETS.find((a) => a.id === animalId) ?? ANIMAL_PRESETS[0];
+}
+
+export const DEFAULT_TEAMS: Team[] = [
+  { id: 'team-1', name: 'Nhóm 1', animalId: 'lion', colorIndex: 0 },
+  { id: 'team-2', name: 'Nhóm 2', animalId: 'panda', colorIndex: 1 },
+  { id: 'team-3', name: 'Nhóm 3', animalId: 'rabbit', colorIndex: 2 },
+  { id: 'team-4', name: 'Nhóm 4', animalId: 'fox', colorIndex: 3 },
+  { id: 'team-5', name: 'Nhóm 5', animalId: 'monkey', colorIndex: 4 },
+  { id: 'team-6', name: 'Nhóm 6', animalId: 'penguin', colorIndex: 5 },
+  { id: 'team-7', name: 'Nhóm 7', animalId: 'elephant', colorIndex: 6 },
+  { id: 'team-8', name: 'Nhóm 8', animalId: 'dog', colorIndex: 7 },
+];
